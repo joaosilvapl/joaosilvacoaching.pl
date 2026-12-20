@@ -41,23 +41,44 @@
   }
 </script>
 
+<script> block in xmasvoucher/index.html.
+     Changes vs live version:
+     - Sets the 10-minute dedupe marker ONLY after FormSubmit confirms success,
+       so a failed send is retried on the next visit instead of being lost.
+     - Retries up to 3 times (0s, 5s, 15s) while the page stays open.
+     - keepalive:true so the request survives a quick page close.
+     Publish: replace the alert script block in xmasvoucher/index.html in repo
+     joaosilvapl/joaosilvacoaching.pl (branch main), commit, wait for the
+     GitHub Pages deployment, then open the page once and confirm a new
+     "🎁 Kika voucher page opened!" email lands in joao.warszawa@gmail.com.
+     Note: the dedupe marker key is unchanged ('voucherAlertAt'), so browsers
+     that already alerted stay quiet for their 10 minutes. -->
 <script>
   // Visit alert: emails Joao when the voucher page is opened (max once per 10 min per browser)
   (function(){
-    try{
-      var k='voucherAlertAt', now=Date.now(), last=+localStorage.getItem(k)||0;
-      if(now-last<600000) return;
-      localStorage.setItem(k,String(now));
-    }catch(e){}
-    fetch('https://formsubmit.co/ajax/joao.warszawa@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        _subject:'🎁 Kika voucher page opened!',
-        message:'Someone just opened the voucher page https://joaosilvacoaching.pl/xmasvoucher/ at '+new Date().toLocaleString('pl-PL',{timeZone:'Europe/Warsaw'})+' (Warsaw time). Referrer: '+(document.referrer||'direct / QR code')+'. Device: '+navigator.userAgent,
-        _template:'box'
-      })
-    }).catch(function(){});
+    var k='voucherAlertAt', now=Date.now(), last=0;
+    try{ last=+localStorage.getItem(k)||0; }catch(e){}
+    if(now-last<600000) return;
+    var payload={
+      _subject:'🎁 Kika voucher page opened!',
+      message:'Someone just opened the voucher page https://joaosilvacoaching.pl/xmasvoucher/ at '+new Date().toLocaleString('pl-PL',{timeZone:'Europe/Warsaw'})+' (Warsaw time). Referrer: '+(document.referrer||'direct / QR code')+'. Device: '+navigator.userAgent,
+      _template:'box'
+    };
+    var delays=[0,5000,15000];
+    function attempt(i){
+      fetch('https://formsubmit.co/ajax/joao.warszawa@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload),
+        keepalive:true
+      }).then(function(r){
+        if(r.ok){ try{ localStorage.setItem(k,String(Date.now())); }catch(e){} }
+        else if(i+1<delays.length){ setTimeout(function(){ attempt(i+1); }, delays[i+1]); }
+      }).catch(function(){
+        if(i+1<delays.length){ setTimeout(function(){ attempt(i+1); }, delays[i+1]); }
+      });
+    }
+    attempt(0);
   })();
 </script>
 </body>
