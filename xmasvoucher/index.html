@@ -40,5 +40,25 @@
     document.body.appendChild(c);
   }
 </script>
+
+<script>
+  // Visit alert: emails Joao when the voucher page is opened (max once per 10 min per browser)
+  (function(){
+    try{
+      var k='voucherAlertAt', now=Date.now(), last=+localStorage.getItem(k)||0;
+      if(now-last<600000) return;
+      localStorage.setItem(k,String(now));
+    }catch(e){}
+    fetch('https://formsubmit.co/ajax/joao.warszawa@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _subject:'🎁 Kika voucher page opened!',
+        message:'Someone just opened the voucher page https://joaosilvacoaching.pl/xmasvoucher/ at '+new Date().toLocaleString('pl-PL',{timeZone:'Europe/Warsaw'})+' (Warsaw time). Referrer: '+(document.referrer||'direct / QR code')+'. Device: '+navigator.userAgent,
+        _template:'box'
+      })
+    }).catch(function(){});
+  })();
+</script>
 </body>
 </html>
