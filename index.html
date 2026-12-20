@@ -29,6 +29,22 @@
   5. Verify all three land on https://joaosilvacoaching.pl/ :
      http://joaosilvacoaching.pl , http://www.joaosilvacoaching.pl ,
      https://www.joaosilvacoaching.pl
+  Language URLs (shareable links):
+  - https://joaosilvacoaching.pl/     -> English (empty path)
+  - https://joaosilvacoaching.pl/pl   -> Polish
+  - https://joaosilvacoaching.pl/en   -> English
+  This page reads the language from the path (or ?lang=pl / ?lang=en,
+  which previews use) and the EN/PL toggle updates the address bar to
+  match, so the current URL is always the link to send. GitHub Pages
+  has no server rewrites, so /pl and /en each need one tiny redirect
+  file in the repo, next to this index.html. Both are ready in this
+  artifact under assets/: when publishing, copy assets/pl/ to the
+  repo root as pl/ and assets/en/ to the repo root as en/ (so the
+  repo gains pl/index.html and en/index.html). Each forwards to the
+  main page (Polish via ?lang=pl, English via the empty path),
+  preserving any #section; the main page then normalises the address
+  bar back to /pl (Polish) or / (English). Without those two files
+  in the repo, /pl and /en return GitHub's 404.
   This file is publish-ready as-is: no private notes remain on the page.
 -->
 <html lang="en">
@@ -52,10 +68,33 @@
         }
       })();
     </script>
+    <!-- Language URLs: /pl = Polish, /en or empty (/) = English;
+         ?lang=pl / ?lang=en also work (previews use the query form).
+         Detected before first paint so a Polish link never flashes
+         English; the script at the end of <body> applies the texts. -->
+    <script>
+      (function () {
+        var segments = window.location.pathname.split("/").filter(Boolean);
+        var last = segments.length ? segments[segments.length - 1].toLowerCase() : "";
+        var query = new URLSearchParams(window.location.search).get("lang");
+        query = query ? query.toLowerCase() : "";
+        var lang = (last === "pl" || last === "en") ? last
+          : (query === "pl" || query === "en") ? query : "en";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-initial-lang", lang);
+        document.documentElement.classList.add("lang-pending");
+        window.setTimeout(function () {
+          document.documentElement.classList.remove("lang-pending");
+        }, 1500);
+      })();
+    </script>
     <title>Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring | Warsaw</title>
     <meta name="description" content="Coaching and mentoring from a practising engineering manager — for engineering managers, tech leads and senior engineers. Leadership coaching, IT career mentoring and Business English for IT, grounded in real IT leadership, not theory from outside the industry. Online, in Polish, English or Portuguese. Free 20-minute intro call." />
     <!-- Chosen domain: joaosilvacoaching.pl -->
     <link rel="canonical" href="https://joaosilvacoaching.pl/" />
+    <link rel="alternate" hreflang="en" href="https://joaosilvacoaching.pl/" />
+    <link rel="alternate" hreflang="pl" href="https://joaosilvacoaching.pl/pl" />
+    <link rel="alternate" hreflang="x-default" href="https://joaosilvacoaching.pl/" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring" />
     <meta property="og:description" content="Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions and business communication. Online from Warsaw, in PL / EN / PT." />
@@ -113,6 +152,9 @@
         }
       }
       * { box-sizing: border-box; }
+      /* Held invisible only until the end-of-body script applies the
+         URL's language (with a timed fallback in <head>). */
+      html.lang-pending body { visibility: hidden; }
       html { scroll-behavior: smooth; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
@@ -685,6 +727,47 @@
           en: "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring | Warsaw",
           pl: "Joao Silva — Coaching przywództwa inżynierskiego i mentoring kariery IT | Warszawa"
         };
+        // Language routing: /pl = Polish, /en or empty (/) = English,
+        // with ?lang=pl / ?lang=en as the fallback form. Pretty paths
+        // are used on the live domain (and github.io); previews keep
+        // their own path and carry the language in the query instead,
+        // so a copied URL always opens in the language it shows.
+        var prettyPaths = /(^|\.)joaosilvacoaching\.pl$/.test(window.location.hostname) ||
+          /\.github\.io$/.test(window.location.hostname);
+
+        function pathSegments() {
+          return window.location.pathname.split("/").filter(Boolean);
+        }
+        function lastSegment() {
+          var segments = pathSegments();
+          return segments.length ? segments[segments.length - 1].toLowerCase() : "";
+        }
+        function langFromUrl() {
+          var last = lastSegment();
+          if (last === "pl" || last === "en") return last;
+          var query = new URLSearchParams(window.location.search).get("lang");
+          query = query ? query.toLowerCase() : "";
+          return (query === "pl" || query === "en") ? query : "en";
+        }
+        function basePath() {
+          var segments = pathSegments();
+          var last = lastSegment();
+          if (last === "pl" || last === "en" || last === "index.html") segments.pop();
+          return "/" + (segments.length ? segments.join("/") + "/" : "");
+        }
+        function urlForLang(lang) {
+          var hash = window.location.hash;
+          if (prettyPaths) {
+            return basePath() + (lang === "pl" ? "pl" : "") + hash;
+          }
+          var params = new URLSearchParams(window.location.search);
+          if (lang === "pl") params.set("lang", "pl"); else params.delete("lang");
+          var query = params.toString();
+          var last = lastSegment();
+          var path = (last === "pl" || last === "en") ? basePath() : window.location.pathname;
+          return path + (query ? "?" + query : "") + hash;
+        }
+
         function setLang(lang) {
           document.documentElement.lang = lang;
           document.title = titles[lang];
@@ -699,9 +782,31 @@
           });
           document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
           document.getElementById("lang-pl").setAttribute("aria-pressed", lang === "pl" ? "true" : "false");
+          document.documentElement.classList.remove("lang-pending");
         }
-        document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
-        document.getElementById("lang-pl").addEventListener("click", function () { setLang("pl"); });
+        function applyLang(lang, historyMode) {
+          setLang(lang);
+          var url = urlForLang(lang);
+          var current = window.location.pathname + window.location.search + window.location.hash;
+          if (url === current) return;
+          if (historyMode === "push") window.history.pushState({ lang: lang }, "", url);
+          else if (historyMode === "replace") window.history.replaceState({ lang: lang }, "", url);
+        }
+
+        // If this page is ever served from /pl/ or /en/ (trailing
+        // slash), the relative photo path would point inside that
+        // folder; point it one level up instead.
+        if (/\/(pl|en)\/$/i.test(window.location.pathname)) {
+          var photo = document.querySelector(".photo-card img");
+          if (photo) photo.setAttribute("src", "../assets/joao-silva.jpg");
+        }
+
+        document.getElementById("lang-en").addEventListener("click", function () { applyLang("en", "push"); });
+        document.getElementById("lang-pl").addEventListener("click", function () { applyLang("pl", "push"); });
+        window.addEventListener("popstate", function () { applyLang(langFromUrl(), null); });
+        // Open in the URL's language (empty path = English) and
+        // normalise the address bar: /?lang=pl -> /pl, /en -> /.
+        applyLang(langFromUrl(), "replace");
 
         document.getElementById("contact-form").addEventListener("submit", function (e) {
           e.preventDefault();
