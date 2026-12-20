@@ -108,7 +108,7 @@
          publishing, then submit the sitemap in Google Search Console
          (and Bing Webmaster Tools). -->
     <title>Joao Silva — Engineering Leadership Coach &amp; IT Career Mentor, Warsaw</title>
-    <meta name="description" content="Engineering leadership coaching and IT career mentoring from a practising engineering manager in Warsaw. Online in PL / EN / PT — free 20-min intro call." />
+    <meta name="description" content="Engineering leadership coaching, IT career mentoring and workplace conflict resolution &amp; mediation from a practising engineering manager in Warsaw. Online in PL / EN / PT." />
     <meta name="author" content="Joao Silva" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <!-- Chosen domain: joaosilvacoaching.pl -->
@@ -123,7 +123,7 @@
     <meta property="profile:first_name" content="Joao" />
     <meta property="profile:last_name" content="Silva" />
     <meta property="og:title" content="Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring" />
-    <meta property="og:description" content="Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions and business communication. Online from Warsaw, in PL / EN / PT." />
+    <meta property="og:description" content="Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions, conflict resolution and mediation, and business communication. Online from Warsaw, in PL / EN / PT." />
     <meta property="og:url" content="https://joaosilvacoaching.pl/" />
     <!-- 1200x630 share card; copy assets/og-image.jpg to the repo root
          when publishing so this URL resolves. -->
@@ -134,7 +134,7 @@
     <meta property="og:image:alt" content="Joao Silva — Engineering Leadership Coaching and IT Career Mentoring, Warsaw" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring" />
-    <meta name="twitter:description" content="Coaching from a practising engineering manager, for engineering managers, tech leads and senior engineers. Online from Warsaw, in PL / EN / PT." />
+    <meta name="twitter:description" content="Coaching, conflict resolution and workplace mediation from a practising engineering manager, for engineering managers, tech leads and senior engineers. Online from Warsaw, in PL / EN / PT." />
     <meta name="twitter:image" content="https://joaosilvacoaching.pl/og-image.jpg" />
     <meta name="twitter:image:alt" content="Joao Silva — Engineering Leadership Coaching and IT Career Mentoring, Warsaw" />
     <script type="application/ld+json">
@@ -149,10 +149,10 @@
           "image": "https://joaosilvacoaching.pl/joao-silva.jpg",
           "email": "mailto:joao.warszawa@gmail.com",
           "jobTitle": "Engineering Manager — Leadership Coach & IT Career Mentor",
-          "description": "Polish-Brazilian engineering manager in Warsaw offering engineering leadership coaching, IT career mentoring and Business English for IT, grounded in real IT leadership practice.",
+          "description": "Polish-Brazilian engineering manager in Warsaw offering engineering leadership coaching, IT career mentoring, conflict resolution and workplace mediation, and Business English for IT, grounded in real IT leadership practice.",
           "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
           "knowsLanguage": ["pl", "en", "pt"],
-          "knowsAbout": ["Engineering leadership", "Engineering management", "IT career mentoring", "Tech lead coaching", "Business English for IT"],
+          "knowsAbout": ["Engineering leadership", "Engineering management", "IT career mentoring", "Tech lead coaching", "Conflict resolution", "Workplace mediation", "Business English for IT"],
           "sameAs": [
             "https://www.linkedin.com/in/joao-silva-89a604/",
             "https://preply.com/en/tutor/9089831",
@@ -162,7 +162,7 @@
         {
           "@type": "ProfessionalService",
           "@id": "https://joaosilvacoaching.pl/#coaching",
-          "name": "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring",
+          "name": "Joao Silva — Engineering Leadership Coaching, IT Career Mentoring & Conflict Resolution",
           "url": "https://joaosilvacoaching.pl/",
           "image": "https://joaosilvacoaching.pl/og-image.jpg",
           "email": "mailto:joao.warszawa@gmail.com",
@@ -246,6 +246,11 @@
               "@type": "Question",
               "name": "Is coaching right for me, or do I need therapy?",
               "acceptedAnswer": { "@type": "Answer", "text": "Coaching and mentoring focus on goals, decisions and growth at work. They are not psychotherapy and don't treat mental-health conditions. If what you're carrying needs therapeutic support, I'll tell you honestly and encourage you to see a qualified professional." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you help with a conflict in my team?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes — conflict handling and workplace mediation are part of my practice. We can start 1:1, preparing you for a difficult conversation, or — if both sides agree — I facilitate a joint conversation so each side is genuinely heard and you leave with clear agreements and next steps. It is voluntary and confidential, and it is experience-based workplace support, not formal legal mediation, an HR investigation or legal advice; if your situation needs those, I'll tell you honestly." }
             }
           ]
         }
@@ -390,6 +395,7 @@
       .section-lead { color: var(--muted); max-width: 44rem; margin: 0 0 1.9rem; font-size: 1.05rem; }
       .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
       .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
       .card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         padding: 1.5rem; box-shadow: 0 6px 18px rgba(11, 31, 58, 0.05);
@@ -507,7 +513,7 @@
         .about-grid, .contact-grid { grid-template-columns: 1fr; }
       }
       @media (max-width: 560px) {
-        .grid-4, .steps { grid-template-columns: 1fr; }
+        .grid-4, .grid-2, .steps { grid-template-columns: 1fr; }
         .hero-ctas .btn { width: 100%; }
         .btn-nav { display: none; }
       }
@@ -541,7 +547,7 @@
           <div>
             <p class="label" data-en="Coaching &amp; mentoring for IT leaders — Warsaw, online" data-pl="Coaching i mentoring dla liderów IT — Warszawa, online">Coaching &amp; mentoring for IT leaders — Warsaw, online</p>
             <h1 data-en="Lead engineering teams with clarity. <em>Grow your career on purpose.</em>" data-pl="Prowadź zespoły inżynierskie z jasnością. <em>Rozwijaj karierę świadomie.</em>">Lead engineering teams with clarity. <em>Grow your career on purpose.</em></h1>
-            <p class="lead" data-en="I'm Joao Silva, a Polish-Brazilian engineering manager. I coach and mentor engineering managers, tech leads and senior engineers through the decisions that shape their work: the first 90 days in a leadership role, difficult conversations, promotions, job changes — and communicating it all clearly in business English. This is coaching from inside IT leadership, not theory from a coach or teacher who has never led an engineering team." data-pl="Nazywam się Joao Silva, jestem polsko-brazylijskim engineering managerem. Wspieram jako coach i mentor engineering managerów, tech leadów i senior inżynierów w decyzjach, które kształtują ich pracę: pierwsze 90 dni w roli lidera, trudne rozmowy, awanse, zmiany pracy — oraz jasna komunikacja tego wszystkiego po angielsku biznesowym. To coaching z wnętrza przywództwa IT, a nie teoria od coacha lub nauczyciela, który nigdy nie prowadził zespołu inżynierskiego.">I'm Joao Silva, a Polish-Brazilian engineering manager. I coach and mentor engineering managers, tech leads and senior engineers through the decisions that shape their work: the first 90 days in a leadership role, difficult conversations, promotions, job changes — and communicating it all clearly in business English. This is coaching from inside IT leadership, not theory from a coach or teacher who has never led an engineering team.</p>
+            <p class="lead" data-en="I'm Joao Silva, a Polish-Brazilian engineering manager. I coach and mentor engineering managers, tech leads and senior engineers through the decisions that shape their work: the first 90 days in a leadership role, difficult conversations, conflicts that need resolving before they escalate, promotions, job changes — and communicating it all clearly in business English. This is coaching from inside IT leadership, not theory from a coach or teacher who has never led an engineering team." data-pl="Nazywam się Joao Silva, jestem polsko-brazylijskim engineering managerem. Wspieram jako coach i mentor engineering managerów, tech leadów i senior inżynierów w decyzjach, które kształtują ich pracę: pierwsze 90 dni w roli lidera, trudne rozmowy, konflikty, które trzeba rozwiązać, zanim eskalują, awanse, zmiany pracy — oraz jasna komunikacja tego wszystkiego po angielsku biznesowym. To coaching z wnętrza przywództwa IT, a nie teoria od coacha lub nauczyciela, który nigdy nie prowadził zespołu inżynierskiego.">I'm Joao Silva, a Polish-Brazilian engineering manager. I coach and mentor engineering managers, tech leads and senior engineers through the decisions that shape their work: the first 90 days in a leadership role, difficult conversations, conflicts that need resolving before they escalate, promotions, job changes — and communicating it all clearly in business English. This is coaching from inside IT leadership, not theory from a coach or teacher who has never led an engineering team.</p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="mailto:joao.warszawa@gmail.com?subject=Free%2020-min%20intro%20call%20%E2%80%94%20coaching" data-en="Book a free 20-min intro call" data-pl="Umów bezpłatną 20-min rozmowę wstępną">Book a free 20-min intro call</a>
               <a class="btn btn-ghost" href="#services" data-en="See services" data-pl="Zobacz usługi">See services</a>
@@ -575,7 +581,7 @@
       <section class="block" id="who">
         <div class="wrap">
           <h2 data-en="Who I help" data-pl="Komu pomagam">Who I help</h2>
-          <p class="section-lead" data-en="You don't need a crisis to start. Most clients come with a transition, a decision, or a conversation they've been postponing." data-pl="Nie musisz mieć kryzysu, żeby zacząć. Większość klientów przychodzi z tranzycją, decyzją albo rozmową, którą od dawna odkładają.">You don't need a crisis to start. Most clients come with a transition, a decision, or a conversation they've been postponing.</p>
+          <p class="section-lead" data-en="You don't need a crisis to start. Most clients come with a transition, a decision, a conflict that's starting to affect the team, or a conversation they've been postponing." data-pl="Nie musisz mieć kryzysu, żeby zacząć. Większość klientów przychodzi z tranzycją, decyzją, konfliktem, który zaczyna wpływać na zespół, albo rozmową, którą od dawna odkładają.">You don't need a crisis to start. Most clients come with a transition, a decision, a conflict that's starting to affect the team, or a conversation they've been postponing.</p>
           <div class="grid-4">
             <article class="card who-card">
               <span class="icon" aria-hidden="true">🧭</span>
@@ -604,9 +610,9 @@
       <!-- Services -->
       <section class="block" id="services">
         <div class="wrap">
-          <h2 data-en="Coaching &amp; mentoring services" data-pl="Usługi coachingowe i mentoringowe">Coaching &amp; mentoring services</h2>
-          <p class="section-lead" data-en="Three ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve." data-pl="Trzy sposoby współpracy. Często się przenikają — fokus ustalamy na rozmowie wstępnej i dostosowujemy, gdy Twoje cele się zmieniają.">Three ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve.</p>
-          <div class="grid-3">
+          <h2 data-en="Coaching, mentoring &amp; conflict resolution" data-pl="Coaching, mentoring i rozwiązywanie konfliktów">Coaching, mentoring &amp; conflict resolution</h2>
+          <p class="section-lead" data-en="Four ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve." data-pl="Cztery sposoby współpracy. Często się przenikają — fokus ustalamy na rozmowie wstępnej i dostosowujemy, gdy Twoje cele się zmieniają.">Four ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve.</p>
+          <div class="grid-2">
             <article class="card service-card">
               <p class="num">01</p>
               <h3 data-en="Engineering Leadership Coaching" data-pl="Coaching przywództwa inżynierskiego">Engineering Leadership Coaching</h3>
@@ -643,6 +649,19 @@
                 <li data-en="Interview English" data-pl="Angielski na rozmowy kwalifikacyjne">Interview English</li>
               </ul>
               <p class="card-link"><a href="https://preply.com/en/tutor/9089831" target="_blank" rel="noopener" data-en="See my Preply profile →" data-pl="Zobacz mój profil na Preply →">See my Preply profile →</a></p>
+            </article>
+            <article class="card service-card">
+              <p class="num">04</p>
+              <h3 data-en="Conflict Resolution &amp; Workplace Mediation" data-pl="Rozwiązywanie konfliktów i mediacje w pracy">Conflict Resolution &amp; Workplace Mediation</h3>
+              <p data-en="For pairs and teams where tension is blocking trust, delivery or honest conversation — handled early, calmly and fairly, before it escalates." data-pl="Dla par i zespołów, w których napięcie blokuje zaufanie, dowożenie lub szczerą rozmowę — załatwiane wcześnie, spokojnie i uczciwie, zanim eskaluje.">For pairs and teams where tension is blocking trust, delivery or honest conversation — handled early, calmly and fairly, before it escalates.</p>
+              <ul>
+                <li data-en="Tension between team members, or between a manager and someone on their team" data-pl="Napięcie między członkami zespołu albo między managerem a osobą z jego zespołu">Tension between team members, or between a manager and someone on their team</li>
+                <li data-en="Disagreements with stakeholders, product or other teams" data-pl="Spory z interesariuszami, produktem lub innymi zespołami">Disagreements with stakeholders, product or other teams</li>
+                <li data-en="Preparing for a difficult conversation you keep postponing" data-pl="Przygotowanie do trudnej rozmowy, którą wciąż odkładasz">Preparing for a difficult conversation you keep postponing</li>
+                <li data-en="A facilitated mediation conversation where both sides are genuinely heard" data-pl="Prowadzona rozmowa mediacyjna, w której obie strony naprawdę zostają wysłuchane">A facilitated mediation conversation where both sides are genuinely heard</li>
+                <li data-en="Clear agreements and next steps both sides can commit to" data-pl="Jasne ustalenia i kolejne kroki, na które obie strony mogą się zgodzić">Clear agreements and next steps both sides can commit to</li>
+              </ul>
+              <p class="card-link"><a href="#contact" data-en="Talk through a conflict →" data-pl="Porozmawiajmy o konflikcie →">Talk through a conflict →</a></p>
             </article>
           </div>
         </div>
@@ -703,7 +722,7 @@
               <p class="price-note" data-en="60 minutes · founding rate (regular 400 zł)" data-pl="60 minut · cena założycielska (standardowo 400 zł)">60 minutes · founding rate (regular 400 zł)</p>
               <ul>
                 <li data-en="One focused 60-minute session" data-pl="Jedna skoncentrowana, 60-minutowa sesja">One focused 60-minute session</li>
-                <li data-en="For a specific decision or conversation" data-pl="Na konkretną decyzję lub rozmowę">For a specific decision or conversation</li>
+                <li data-en="For a specific decision, conversation or conflict" data-pl="Na konkretną decyzję, rozmowę lub konflikt">For a specific decision, conversation or conflict</li>
                 <li data-en="Written summary + action experiments" data-pl="Pisemne podsumowanie + eksperymenty do wdrożenia">Written summary + action experiments</li>
               </ul>
               <a class="btn btn-primary" href="#contact" data-en="Ask about a session" data-pl="Zapytaj o sesję">Ask about a session</a>
@@ -741,7 +760,7 @@
               <ul>
                 <li data-en="<strong>Experience-based practice.</strong> I offer coaching and mentoring grounded in years of leading engineering teams and delivering software in international IT — real management practice, not a certificate on the wall or theory learned outside the industry." data-pl="<strong>Praktyka oparta na doświadczeniu.</strong> Oferuję coaching i mentoring oparte na latach prowadzenia zespołów inżynierskich i dowożenia oprogramowania w międzynarodowym IT — na prawdziwej praktyce menedżerskiej, a nie na certyfikacie na ścianie ani teorii poznanej poza branżą."><strong>Experience-based practice.</strong> I offer coaching and mentoring grounded in years of leading engineering teams and delivering software in international IT — real management practice, not a certificate on the wall or theory learned outside the industry.</li>
                 <li data-en="<strong>Not yet a certified coach.</strong> I'm preparing my formal certification path (decision on the ALK Koźmiński programme in early 2027) and I'll update this page when that changes." data-pl="<strong>Jeszcze nie jestem certyfikowanym coachem.</strong> Przygotowuję formalną ścieżkę certyfikacji (decyzja o programie ALK Koźmińskiego na początku 2027 r.) i zaktualizuję tę stronę, gdy to się zmieni."><strong>Not yet a certified coach.</strong> I'm preparing my formal certification path (decision on the ALK Koźmiński programme in early 2027) and I'll update this page when that changes.</li>
-                <li data-en="<strong>Clear boundaries.</strong> Coaching and mentoring are not psychotherapy, medical, legal or financial advice. If you need those, I'll say so and point you to the right professional." data-pl="<strong>Jasne granice.</strong> Coaching i mentoring to nie psychoterapia ani porada medyczna, prawna czy finansowa. Jeśli ich potrzebujesz, powiem to wprost i wskażę właściwego specjalistę."><strong>Clear boundaries.</strong> Coaching and mentoring are not psychotherapy, medical, legal or financial advice. If you need those, I'll say so and point you to the right professional.</li>
+                <li data-en="<strong>Clear boundaries.</strong> Coaching, mentoring and workplace conflict support are not psychotherapy, formal legal mediation, or medical, legal or financial advice. If you need those, I'll say so and point you to the right professional." data-pl="<strong>Jasne granice.</strong> Coaching, mentoring i wsparcie w konfliktach w pracy to nie psychoterapia, formalne mediacje prawne ani porada medyczna, prawna czy finansowa. Jeśli ich potrzebujesz, powiem to wprost i wskażę właściwego specjalistę."><strong>Clear boundaries.</strong> Coaching, mentoring and workplace conflict support are not psychotherapy, formal legal mediation, or medical, legal or financial advice. If you need those, I'll say so and point you to the right professional.</li>
               </ul>
             </aside>
           </div>
@@ -769,6 +788,10 @@
           <details>
             <summary data-en="In which languages can we work?" data-pl="W jakich językach możemy pracować?">In which languages can we work?</summary>
             <p data-en="Polish, English or Portuguese — and we can switch mid-session if a thought lands better in another language. Preparing a difficult conversation in English is a common reason clients come." data-pl="Po polsku, angielsku lub portugalsku — możemy też przełączać się w trakcie sesji, jeśli myśl lepiej układa się w innym języku. Przygotowanie trudnej rozmowy po angielsku to częsty powód, dla którego klienci przychodzą.">Polish, English or Portuguese — and we can switch mid-session if a thought lands better in another language. Preparing a difficult conversation in English is a common reason clients come.</p>
+          </details>
+          <details>
+            <summary data-en="Can you help with a conflict in my team?" data-pl="Czy możesz pomóc w konflikcie w moim zespole?">Can you help with a conflict in my team?</summary>
+            <p data-en="Yes — conflict handling and workplace mediation are part of my practice. We can start 1:1, preparing you for a difficult conversation, or — if both sides agree — I facilitate a joint conversation so each side is genuinely heard and you leave with clear agreements and next steps. It's voluntary and confidential. It's also experience-based workplace support, not formal legal mediation, an HR investigation or legal advice; if your situation needs those, I'll tell you honestly." data-pl="Tak — rozwiązywanie konfliktów i mediacje w miejscu pracy są częścią mojej praktyki. Możemy zacząć 1:1, przygotowując Cię do trudnej rozmowy, albo — jeśli obie strony się zgodzą — poprowadzę wspólną rozmowę tak, by każda strona naprawdę została wysłuchana, a Wy wyszli z jasnymi ustaleniami i kolejnymi krokami. To dobrowolne i poufne. To także wsparcie w miejscu pracy oparte na doświadczeniu, a nie formalne mediacje prawne, postępowanie HR ani porada prawna; jeśli Twoja sytuacja ich wymaga, powiem Ci to szczerze.">Yes — conflict handling and workplace mediation are part of my practice. We can start 1:1, preparing you for a difficult conversation, or — if both sides agree — I facilitate a joint conversation so each side is genuinely heard and you leave with clear agreements and next steps. It's voluntary and confidential. It's also experience-based workplace support, not formal legal mediation, an HR investigation or legal advice; if your situation needs those, I'll tell you honestly.</p>
           </details>
           <details>
             <summary data-en="How much does it cost?" data-pl="Ile to kosztuje?">How much does it cost?</summary>
@@ -804,6 +827,7 @@
                 <option data-en="Engineering Leadership Coaching" data-pl="Coaching przywództwa inżynierskiego">Engineering Leadership Coaching</option>
                 <option data-en="IT Career Mentoring" data-pl="Mentoring kariery w IT">IT Career Mentoring</option>
                 <option data-en="Business Communication for IT" data-pl="Komunikacja biznesowa dla IT">Business Communication for IT</option>
+                <option data-en="Conflict Resolution &amp; Workplace Mediation" data-pl="Rozwiązywanie konfliktów i mediacje w pracy">Conflict Resolution &amp; Workplace Mediation</option>
                 <option data-en="4-session founding package — 1,000 zł" data-pl="Pakiet założycielski 4 sesji — 1 000 zł">4-session founding package — 1,000 zł</option>
                 <option data-en="Something else" data-pl="Coś innego">Something else</option>
               </select>
@@ -849,7 +873,7 @@
           <a href="https://preply.com/en/tutor/9089831" target="_blank" rel="noopener">Preply</a>
           <a href="https://medium.com/@joao.warszawa" target="_blank" rel="noopener">Medium</a>
         </nav>
-        <p data-en="Coaching and mentoring are not psychotherapy, medical, legal or financial advice. If you need support in those areas, please contact a qualified professional." data-pl="Coaching i mentoring nie są psychoterapią ani poradą medyczną, prawną czy finansową. Jeśli potrzebujesz wsparcia w tych obszarach, skontaktuj się z wykwalifikowanym specjalistą.">Coaching and mentoring are not psychotherapy, medical, legal or financial advice. If you need support in those areas, please contact a qualified professional.</p>
+        <p data-en="Coaching, mentoring and workplace conflict support are not psychotherapy, formal legal mediation, or medical, legal or financial advice. If you need support in those areas, please contact a qualified professional." data-pl="Coaching, mentoring i wsparcie w konfliktach w pracy nie są psychoterapią, formalnymi mediacjami prawnymi ani poradą medyczną, prawną czy finansową. Jeśli potrzebujesz wsparcia w tych obszarach, skontaktuj się z wykwalifikowanym specjalistą.">Coaching, mentoring and workplace conflict support are not psychotherapy, formal legal mediation, or medical, legal or financial advice. If you need support in those areas, please contact a qualified professional.</p>
         <p data-en="© 2026 Joao Silva · Warsaw, Poland · Sessions online in Polish, English and Portuguese." data-pl="© 2026 Joao Silva · Warszawa, Polska · Sesje online po polsku, angielsku i portugalsku.">© 2026 Joao Silva · Warsaw, Poland · Sessions online in Polish, English and Portuguese.</p>
       </div>
     </footer>
@@ -862,18 +886,18 @@
         var meta = {
           en: {
             title: "Joao Silva — Engineering Leadership Coach & IT Career Mentor, Warsaw",
-            description: "Engineering leadership coaching and IT career mentoring from a practising engineering manager in Warsaw. Online in PL / EN / PT — free 20-min intro call.",
+            description: "Engineering leadership coaching, IT career mentoring and workplace conflict resolution & mediation from a practising engineering manager in Warsaw. Online in PL / EN / PT.",
             ogTitle: "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring",
-            ogDescription: "Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions and business communication. Online from Warsaw, in PL / EN / PT.",
+            ogDescription: "Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions, conflict resolution and mediation, and business communication. Online from Warsaw, in PL / EN / PT.",
             url: "https://joaosilvacoaching.pl/",
             locale: "en_US",
             localeAlternate: "pl_PL"
           },
           pl: {
             title: "Coaching przywództwa IT i mentoring kariery — Joao Silva, Warszawa",
-            description: "Coaching liderów IT i mentoring kariery od aktywnego engineering managera z Warszawy. Online: PL / EN / PT. Bezpłatna 20-min rozmowa wstępna.",
+            description: "Coaching liderów IT, mentoring kariery oraz rozwiązywanie konfliktów i mediacje w pracy od aktywnego engineering managera z Warszawy. Online: PL / EN / PT.",
             ogTitle: "Joao Silva — Coaching przywództwa inżynierskiego i mentoring kariery IT",
-            ogDescription: "Coaching i mentoring od aktywnego engineering managera — dla engineering managerów, tech leadów i senior inżynierów: przywództwo, decyzje kariery i komunikacja biznesowa. Online z Warszawy, po polsku, angielsku i portugalsku.",
+            ogDescription: "Coaching i mentoring od aktywnego engineering managera — dla engineering managerów, tech leadów i senior inżynierów: przywództwo, decyzje kariery, rozwiązywanie konfliktów i mediacje oraz komunikacja biznesowa. Online z Warszawy, po polsku, angielsku i portugalsku.",
             url: "https://joaosilvacoaching.pl/pl",
             locale: "pl_PL",
             localeAlternate: "en_US"
