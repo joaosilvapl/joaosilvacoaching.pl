@@ -45,6 +45,12 @@
   preserving any #section; the main page then normalises the address
   bar back to /pl (Polish) or / (English). Without those two files
   in the repo, /pl and /en return GitHub's 404.
+  SEO files: also copy assets/robots.txt, assets/sitemap.xml and
+  assets/og-image.jpg to the repo root (served as /robots.txt,
+  /sitemap.xml and /og-image.jpg — the Open Graph tags point at the
+  last one). After publishing, verify the domain in Google Search
+  Console (DNS TXT record at home.pl) and Bing Webmaster Tools, and
+  submit https://joaosilvacoaching.pl/sitemap.xml in both.
   This file is publish-ready as-is: no private notes remain on the page.
 -->
 <html lang="en">
@@ -53,7 +59,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjFmM2EiLz4KICA8dGV4dCB4PSIzMCIgeT0iNDUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5KPC90ZXh0PgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNDIiIHI9IjUiIGZpbGw9IiMxNGE4YTAiLz4KPC9zdmc+Cg==" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b1f3a" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#071426" />
     <!-- HTTPS redirect: on the live domain only, send http:// and www.
          visitors to https://joaosilvacoaching.pl/ (GitHub Pages
          "Enforce HTTPS" does this server-side; this is the in-page
@@ -88,34 +97,158 @@
         }, 1500);
       })();
     </script>
-    <title>Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring | Warsaw</title>
-    <meta name="description" content="Coaching and mentoring from a practising engineering manager — for engineering managers, tech leads and senior engineers. Leadership coaching, IT career mentoring and Business English for IT, grounded in real IT leadership, not theory from outside the industry. Online, in Polish, English or Portuguese. Free 20-minute intro call." />
+    <!-- SEO: keyword-led title/description (kept within search-result
+         length), canonical + hreflang for the EN (/) and PL (/pl)
+         versions, Open Graph/Twitter cards with a 1200x630 share
+         image, and JSON-LD below (Person, ProfessionalService with
+         priced offers, FAQPage, WebSite). The end-of-body script
+         swaps title, description, canonical and og:* to Polish when
+         the Polish version is shown. robots.txt and sitemap.xml are
+         ready under assets/ — copy both to the repo root when
+         publishing, then submit the sitemap in Google Search Console
+         (and Bing Webmaster Tools). -->
+    <title>Joao Silva — Engineering Leadership Coach &amp; IT Career Mentor, Warsaw</title>
+    <meta name="description" content="Engineering leadership coaching and IT career mentoring from a practising engineering manager in Warsaw. Online in PL / EN / PT — free 20-min intro call." />
+    <meta name="author" content="Joao Silva" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <!-- Chosen domain: joaosilvacoaching.pl -->
     <link rel="canonical" href="https://joaosilvacoaching.pl/" />
     <link rel="alternate" hreflang="en" href="https://joaosilvacoaching.pl/" />
     <link rel="alternate" hreflang="pl" href="https://joaosilvacoaching.pl/pl" />
     <link rel="alternate" hreflang="x-default" href="https://joaosilvacoaching.pl/" />
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Joao Silva Coaching" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="profile:first_name" content="Joao" />
+    <meta property="profile:last_name" content="Silva" />
     <meta property="og:title" content="Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring" />
     <meta property="og:description" content="Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions and business communication. Online from Warsaw, in PL / EN / PT." />
     <meta property="og:url" content="https://joaosilvacoaching.pl/" />
-    <meta property="og:image" content="https://joaosilvacoaching.pl/joao-silva.jpg" />
+    <!-- 1200x630 share card; copy assets/og-image.jpg to the repo root
+         when publishing so this URL resolves. -->
+    <meta property="og:image" content="https://joaosilvacoaching.pl/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Joao Silva — Engineering Leadership Coaching and IT Career Mentoring, Warsaw" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Joao Silva — Engineering Leadership Coaching &amp; IT Career Mentoring" />
+    <meta name="twitter:description" content="Coaching from a practising engineering manager, for engineering managers, tech leads and senior engineers. Online from Warsaw, in PL / EN / PT." />
+    <meta name="twitter:image" content="https://joaosilvacoaching.pl/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Joao Silva — Engineering Leadership Coaching and IT Career Mentoring, Warsaw" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Joao Silva",
-      "url": "https://joaosilvacoaching.pl/",
-      "image": "https://joaosilvacoaching.pl/joao-silva.jpg",
-      "email": "mailto:joao.warszawa@gmail.com",
-      "jobTitle": "Engineering Manager — Leadership Coach & IT Career Mentor",
-      "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
-      "knowsLanguage": ["pl", "en", "pt"],
-      "sameAs": [
-        "https://www.linkedin.com/in/joao-silva-89a604/",
-        "https://preply.com/en/tutor/9089831",
-        "https://medium.com/@joao.warszawa"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://joaosilvacoaching.pl/#joao-silva",
+          "name": "Joao Silva",
+          "url": "https://joaosilvacoaching.pl/",
+          "image": "https://joaosilvacoaching.pl/joao-silva.jpg",
+          "email": "mailto:joao.warszawa@gmail.com",
+          "jobTitle": "Engineering Manager — Leadership Coach & IT Career Mentor",
+          "description": "Polish-Brazilian engineering manager in Warsaw offering engineering leadership coaching, IT career mentoring and Business English for IT, grounded in real IT leadership practice.",
+          "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
+          "knowsLanguage": ["pl", "en", "pt"],
+          "knowsAbout": ["Engineering leadership", "Engineering management", "IT career mentoring", "Tech lead coaching", "Business English for IT"],
+          "sameAs": [
+            "https://www.linkedin.com/in/joao-silva-89a604/",
+            "https://preply.com/en/tutor/9089831",
+            "https://medium.com/@joao.warszawa"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://joaosilvacoaching.pl/#coaching",
+          "name": "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring",
+          "url": "https://joaosilvacoaching.pl/",
+          "image": "https://joaosilvacoaching.pl/og-image.jpg",
+          "email": "mailto:joao.warszawa@gmail.com",
+          "provider": { "@id": "https://joaosilvacoaching.pl/#joao-silva" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Warsaw", "addressCountry": "PL" },
+          "areaServed": ["Warsaw", "Poland", "Online"],
+          "availableLanguage": ["pl", "en", "pt"],
+          "priceRange": "300–1,400 zł",
+          "currenciesAccepted": "PLN",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Coaching and mentoring packages",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "Free 20-minute intro call",
+                "price": "0",
+                "priceCurrency": "PLN",
+                "url": "https://joaosilvacoaching.pl/#packages"
+              },
+              {
+                "@type": "Offer",
+                "name": "Single coaching session (60 minutes, founding rate)",
+                "price": "300",
+                "priceCurrency": "PLN",
+                "url": "https://joaosilvacoaching.pl/#packages"
+              },
+              {
+                "@type": "Offer",
+                "name": "4-session coaching package (founding rate)",
+                "price": "1000",
+                "priceCurrency": "PLN",
+                "url": "https://joaosilvacoaching.pl/#packages"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://joaosilvacoaching.pl/#website",
+          "url": "https://joaosilvacoaching.pl/",
+          "name": "Joao Silva Coaching",
+          "inLanguage": ["en", "pl"],
+          "publisher": { "@id": "https://joaosilvacoaching.pl/#joao-silva" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://joaosilvacoaching.pl/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What's the difference between coaching and mentoring here?",
+              "acceptedAnswer": { "@type": "Answer", "text": "In coaching, I ask questions and help you find your own answers — best for leadership growth and decisions only you can make. In mentoring, I also share experience and concrete advice — best for career moves, interviews and learning plans. In practice we blend both, and we agree the mix upfront." }
+            },
+            {
+              "@type": "Question",
+              "name": "Are you a certified coach?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Not yet — and I'd rather tell you that plainly than dress it up. My coaching and mentoring are based on engineering leadership practice: leading teams, delivering software and handling the conversations that come with both. I'm preparing my formal certification path, with a decision on the ALK Koźmiński programme in early 2027." }
+            },
+            {
+              "@type": "Question",
+              "name": "Why work with a practising manager instead of a full-time coach or teacher?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Because your challenges live inside IT: delivery pressure, technical stakeholders, promotion ladders and team dynamics. I work in that world as an engineering manager, so we can talk about your real context — not generic leadership theory, and not English lessons detached from the meetings where you actually need the words." }
+            },
+            {
+              "@type": "Question",
+              "name": "In which languages can we work?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Polish, English or Portuguese — and we can switch mid-session if a thought lands better in another language. Preparing a difficult conversation in English is a common reason clients come." }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does it cost?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The 20-minute intro call is free. Founding prices for my first 5 clients are 300 zł for a single 60-minute session and 1,000 zł for the 4-session package (250 zł per session), in exchange for a short testimonial. After the founding spots, standard pricing is 400 zł per session or 1,400 zł for the package." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is everything confidential? What if I need to reschedule?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes — what you share in sessions stays between us. You can reschedule up to 24 hours before a session at no cost." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is coaching right for me, or do I need therapy?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Coaching and mentoring focus on goals, decisions and growth at work. They are not psychotherapy and don't treat mental-health conditions. If what you're carrying needs therapeutic support, I'll tell you honestly and encourage you to see a qualified professional." }
+            }
+          ]
+        }
       ]
     }
     </script>
@@ -416,7 +549,7 @@
             <p class="hero-note" data-en="Sessions in Polish, English or Portuguese · 60 minutes, online · Fully confidential" data-pl="Sesje po polsku, angielsku lub portugalsku · 60 minut, online · Pełna poufność">Sessions in Polish, English or Portuguese · 60 minutes, online · Fully confidential</p>
           </div>
           <div class="photo-card">
-            <img src="joao-silva.jpg" width="168" height="168" alt="Portrait of Joao Silva" data-alt-en="Portrait of Joao Silva" data-alt-pl="Portret Joao Silvy" />
+            <img src="joao-silva.jpg" width="168" height="168" fetchpriority="high" alt="Joao Silva, engineering manager and leadership coach in Warsaw" data-alt-en="Joao Silva, engineering manager and leadership coach in Warsaw" data-alt-pl="Joao Silva, engineering manager i coach przywództwa z Warszawy" />
             <p class="name">Joao Silva</p>
             <p class="role" data-en="Engineering Manager · Coach &amp; Mentor" data-pl="Engineering Manager · Coach i mentor">Engineering Manager · Coach &amp; Mentor</p>
             <ul class="chips">
@@ -471,7 +604,7 @@
       <!-- Services -->
       <section class="block" id="services">
         <div class="wrap">
-          <h2 data-en="Services" data-pl="Usługi">Services</h2>
+          <h2 data-en="Coaching &amp; mentoring services" data-pl="Usługi coachingowe i mentoringowe">Coaching &amp; mentoring services</h2>
           <p class="section-lead" data-en="Three ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve." data-pl="Trzy sposoby współpracy. Często się przenikają — fokus ustalamy na rozmowie wstępnej i dostosowujemy, gdy Twoje cele się zmieniają.">Three ways to work together. They often overlap — we agree the focus on the intro call and adjust as your goals evolve.</p>
           <div class="grid-3">
             <article class="card service-card">
@@ -550,7 +683,7 @@
       <!-- Packages -->
       <section class="block" id="packages">
         <div class="wrap">
-          <h2 data-en="Packages" data-pl="Pakiety">Packages</h2>
+          <h2 data-en="Packages &amp; prices" data-pl="Pakiety i ceny">Packages &amp; prices</h2>
           <p class="section-lead" data-en="Start free, then choose the depth that matches your goal. Founding prices below are for my first 5 clients — no surprises afterwards." data-pl="Zacznij za darmo, potem wybierz głębokość dopasowaną do celu. Ceny założycielskie poniżej dotyczą pierwszych 5 klientów — bez niespodzianek później.">Start free, then choose the depth that matches your goal. Founding prices below are for my first 5 clients — no surprises afterwards.</p>
           <div class="grid-3">
             <article class="card package">
@@ -723,10 +856,33 @@
 
     <script>
       (function () {
-        var titles = {
-          en: "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring | Warsaw",
-          pl: "Joao Silva — Coaching przywództwa inżynierskiego i mentoring kariery IT | Warszawa"
+        // Per-language SEO meta: title, description, canonical and
+        // Open Graph/Twitter tags follow the shown language, so /pl
+        // presents Polish metadata to search engines and shares.
+        var meta = {
+          en: {
+            title: "Joao Silva — Engineering Leadership Coach & IT Career Mentor, Warsaw",
+            description: "Engineering leadership coaching and IT career mentoring from a practising engineering manager in Warsaw. Online in PL / EN / PT — free 20-min intro call.",
+            ogTitle: "Joao Silva — Engineering Leadership Coaching & IT Career Mentoring",
+            ogDescription: "Coaching and mentoring from a practising engineering manager, for engineering managers, tech leads and senior engineers — leadership, career decisions and business communication. Online from Warsaw, in PL / EN / PT.",
+            url: "https://joaosilvacoaching.pl/",
+            locale: "en_US",
+            localeAlternate: "pl_PL"
+          },
+          pl: {
+            title: "Coaching przywództwa IT i mentoring kariery — Joao Silva, Warszawa",
+            description: "Coaching liderów IT i mentoring kariery od aktywnego engineering managera z Warszawy. Online: PL / EN / PT. Bezpłatna 20-min rozmowa wstępna.",
+            ogTitle: "Joao Silva — Coaching przywództwa inżynierskiego i mentoring kariery IT",
+            ogDescription: "Coaching i mentoring od aktywnego engineering managera — dla engineering managerów, tech leadów i senior inżynierów: przywództwo, decyzje kariery i komunikacja biznesowa. Online z Warszawy, po polsku, angielsku i portugalsku.",
+            url: "https://joaosilvacoaching.pl/pl",
+            locale: "pl_PL",
+            localeAlternate: "en_US"
+          }
         };
+        function setMeta(selector, attr, value) {
+          var el = document.querySelector(selector);
+          if (el) el.setAttribute(attr, value);
+        }
         // Language routing: /pl = Polish, /en or empty (/) = English,
         // with ?lang=pl / ?lang=en as the fallback form. Pretty paths
         // are used on the live domain (and github.io); previews keep
@@ -770,7 +926,16 @@
 
         function setLang(lang) {
           document.documentElement.lang = lang;
-          document.title = titles[lang];
+          document.title = meta[lang].title;
+          setMeta('meta[name="description"]', "content", meta[lang].description);
+          setMeta('link[rel="canonical"]', "href", meta[lang].url);
+          setMeta('meta[property="og:title"]', "content", meta[lang].ogTitle);
+          setMeta('meta[property="og:description"]', "content", meta[lang].ogDescription);
+          setMeta('meta[property="og:url"]', "content", meta[lang].url);
+          setMeta('meta[property="og:locale"]', "content", meta[lang].locale);
+          setMeta('meta[property="og:locale:alternate"]', "content", meta[lang].localeAlternate);
+          setMeta('meta[name="twitter:title"]', "content", meta[lang].ogTitle);
+          setMeta('meta[name="twitter:description"]', "content", meta[lang].ogDescription);
           document.querySelectorAll("[data-en]").forEach(function (el) {
             el.innerHTML = el.getAttribute("data-" + lang);
           });
