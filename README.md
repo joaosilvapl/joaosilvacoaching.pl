@@ -1,15 +1,21 @@
 # Joao Silva — Coaching Profile (GitHub Pages pack)
 
 Business coaching profile page for Joao Silva: engineering leadership coaching,
-IT career mentoring and Business English for IT. Bilingual EN/PL, single static
-page, no backend needed.
+IT career mentoring, conflict resolution & workplace mediation and Business
+English for IT. Bilingual EN/PL, single static page, no backend needed.
+Live at https://joaosilvacoaching.pl (/pl Polish, / English, Enforce HTTPS on)
+since 20 Dec 2026. Free intro call: 30 minutes. Founding prices (first 5 clients):
+300 zł / session, 4-pack 1,000 zł; regular 400 zł / 1,400 zł; B2B 600 zł netto.
 
 ## Files in this pack
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole page (self-contained; photo inlined). Upload as-is. |
-| `joao-silva.jpg` | Portrait used by social-share previews (`og:image`). Keep next to `index.html`. |
+| `index.html` | The whole page. Upload as-is. |
+| `joao-silva.jpg` | Hero portrait (NC profile photo, light blue shirt). Keep next to `index.html`. |
+| `og-image.jpg` | Social-share image (1200×630) with the same photo. |
+| `robots.txt`, `sitemap.xml` | SEO: crawler rules + sitemap with EN/PL hreflang. |
+| `pl/index.html`, `en/index.html` | Language-URL stubs: /pl → Polish, /en → English. |
 | `CNAME` | Tells GitHub Pages your custom domain. Currently `joaosilvacoaching.pl` — edit if you buy a different domain. |
 | `.nojekyll` | Tells GitHub Pages to serve files exactly as uploaded. |
 | `README.md` | This guide. |
@@ -68,20 +74,19 @@ Renewal strategy: home.pl renews .pl at 221.39 zł/yr; OVH renews at
 the first renewal. Three-year cost for joaosilvacoaching.pl: ~459 zł staying at
 home.pl vs ~162 zł via OVH.
 
-## Before you publish — 3 edits
+## Status (20 Dec 2026)
 
-1. **Domain note — already removed.** The preview version carried a private
-   "domain shortlist" note; this pack's `index.html` has it stripped out and
-   is publish-ready as-is.
-2. **Set your prices.** Find "Current pricing shared on the intro call" and
-   replace with real numbers when ready. Suggested starter pricing
-   (Polish market: private sessions typically 250–500 zł):
-   - Founding clients (first 5): 300 zł / session, 4-pack 1,000 zł
-   - Regular: 400 zł / session, 4-pack 1,400 zł
-   - Company-paid (B2B): 600 zł netto / session
-3. **Check the CNAME domain** matches the domain you bought. If you chose a
-   different domain, also replace `joaosilvacoaching.pl` in the meta / Open Graph /
-   JSON-LD tags at the top of `index.html`.
+Published and verified live: founding prices on the page, practising-manager
+positioning (no R&D/hiring references), conflict resolution & workplace
+mediation service, free 30-minute intro call, NC profile photo in hero and share
+image, /pl and /en language URLs, SEO meta + JSON-LD. The private domain
+shortlist note from the preview build is stripped from `index.html`.
+
+Still open: the page contact email is joao@joaosilvacoaching.pl until the
+joao@joaosilvacoaching.pl mailbox finishes Gmail Send-as verification; then
+swap it in `index.html` and re-upload. The booking buttons are mailto-only;
+a Google Calendar appointment-schedule link for the free 30-minute intro call
+is proposed but not yet added (needs availability windows).
 
 ## Contact form upgrade (optional)
 
@@ -92,43 +97,37 @@ in for you.
 
 ## LinkedIn launch post — ready to paste
 
+Revised 20 Dec 2026 (evening) to match the v4 site positioning: open to all
+IT professionals, roles named explicitly, practising-manager wording,
+conflict line included, free 30-minute intro call. These revised drafts still
+need Joao's approval of the exact text before posting.
+
 ### English
 
-> After years of leading engineering teams, hiring for R&D and holding the
-> difficult conversations that come with delivery pressure, I'm opening a few
-> coaching and mentoring spots for IT professionals.
+> I'm a practising engineering manager. After years of leading engineering teams and holding the difficult conversations that come with delivery pressure, I'm opening a few coaching and mentoring spots for IT professionals.
 >
-> I help engineering managers and tech leads with their first 90 days,
-> feedback conversations, stakeholder communication — and senior engineers
-> with promotion paths, job changes and interview preparation. Sessions are
-> 1:1, online, in Polish, English or Portuguese.
+> You don't need a leadership title to work with me. I help programmers, testers, UX designers, business analysts and software architects grow their influence, salary conversations and next step — and leads and managers with their first 90 days, feedback conversations, conflict handling and mediation, and stakeholder communication. Sessions are 1:1, online, in Polish, English or Portuguese.
 >
-> First step is a free 20-minute intro call, no obligation:
+> First step is a free 30-minute intro call, no obligation:
 > https://joaosilvacoaching.pl
 >
-> Founding-client rates apply to the first five clients. If you know someone
-> stepping into a leadership role in tech, feel free to pass this on.
+> Founding-client rates apply to the first five clients. If you know someone in IT at a crossroads — promotion, a change, or running low — feel free to pass this on.
 
 ### Polski
 
-> Po latach prowadzenia zespołów inżynierskich, rekrutacji do zespołów R&D
-> i trudnych rozmów, które niesie presja delivery, otwieram kilka miejsc na
-> coaching i mentoring dla specjalistów IT.
+> Jestem aktywnym engineering managerem. Po latach prowadzenia zespołów inżynierskich i trudnych rozmów, które niesie presja delivery, otwieram kilka miejsc na coaching i mentoring dla specjalistów IT.
 >
-> Pomagam managerom inżynierii i tech leadom w pierwszych 90 dniach,
-> rozmowach feedbackowych i komunikacji ze stakeholderami — a senior
-> inżynierom w awansach, zmianach pracy i przygotowaniu do rozmów
-> kwalifikacyjnych. Sesje 1:1 online, po polsku, angielsku lub portugalsku.
+> Nie potrzebujesz tytułu lidera, żeby ze mną pracować. Pomagam programistom, testerom, projektantom UX, analitykom biznesowym i architektom oprogramowania budować wpływ, rozmowy o wynagrodzeniu i kolejny krok — a liderom i managerom w pierwszych 90 dniach, rozmowach feedbackowych, rozwiązywaniu konfliktów i mediacji oraz komunikacji ze stakeholderami. Sesje 1:1 online, po polsku, angielsku lub portugalsku.
 >
-> Pierwszy krok to bezpłatna 20-minutowa rozmowa wstępna, bez zobowiązań:
+> Pierwszy krok to bezpłatna 1-godzinna rozmowa wstępna, bez zobowiązań:
 > https://joaosilvacoaching.pl
 >
-> Dla pierwszych pięciu klientów obowiązują stawki founding. Jeśli znasz
-> kogoś, kto wchodzi w rolę lidera w IT, przekaż mu proszę tę wiadomość.
+> Dla pierwszych pięciu klientów obowiązują stawki founding. Jeśli znasz kogoś z IT na rozdrożu — awans, zmiana albo kończąca się energia — przekaż mu proszę tę wiadomość.
 
-## Facts used on the page (verified 19 Dec 2026)
+## Facts used on the page (verified 20 Dec 2026)
 
-- Email: joao.warszawa@gmail.com
+- Email on page: joao@joaosilvacoaching.pl (swap to joao@joaosilvacoaching.pl
+  after Gmail Send-as verification; mailbox itself works since 20 Dec 2026)
 - LinkedIn: https://www.linkedin.com/in/joao-silva-89a604/
 - Preply: https://preply.com/en/tutor/9089831
 - Medium: https://medium.com/@joao.warszawa
